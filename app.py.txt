@@ -1,0 +1,179 @@
+from flask import Flask, jsonify
+import random
+
+app = Flask(__name__)
+
+# Home Route
+@app.route('/')
+def home():
+    return jsonify({
+        "project": "OtakuCloud API ☁️🌸",
+        "developer": "Jiya",
+        "class": "XII CBSE",
+        "description": "Anime Recommendation API created using Python Flask",
+        "available_routes": [
+            "/romance",
+            "/action",
+            "/comedy",
+            "/sad",
+            "/toprated",
+            "/random",
+            "/quotes"
+        ]
+    })
+
+# Romance Anime Route
+@app.route('/romance')
+def romance():
+
+    romance_list = [
+        {
+            "title": "Your Name",
+            "rating": "9/10",
+            "year": 2016
+        },
+        {
+            "title": "Horimiya",
+            "rating": "8.8/10",
+            "year": 2021
+        },
+        {
+            "title": "Toradora",
+            "rating": "8.5/10",
+            "year": 2008
+        }
+    ]
+
+    return jsonify({
+        "genre": "Romance 💕",
+        "anime_recommendations": romance_list
+    })
+
+# Action Anime Route
+@app.route('/action')
+def action():
+
+    action_list = [
+        {
+            "title": "Attack on Titan",
+            "rating": "9.5/10",
+            "year": 2013
+        },
+        {
+            "title": "Demon Slayer",
+            "rating": "9/10",
+            "year": 2019
+        },
+        {
+            "title": "Jujutsu Kaisen",
+            "rating": "9.1/10",
+            "year": 2020
+        }
+    ]
+
+    return jsonify({
+        "genre": "Action ⚔️",
+        "anime_recommendations": action_list
+    })
+
+# Comedy Anime Route
+@app.route('/comedy')
+def comedy():
+
+    comedy_list = [
+        {
+            "title": "Spy x Family",
+            "rating": "8.8/10"
+        },
+        {
+            "title": "Gintama",
+            "rating": "9.1/10"
+        },
+        {
+            "title": "Saiki K",
+            "rating": "8.9/10"
+        }
+    ]
+
+    return jsonify({
+        "genre": "Comedy 😂",
+        "anime_recommendations": comedy_list
+    })
+
+# Emotional Anime Route
+@app.route('/sad')
+def sad():
+
+    sad_list = [
+        {
+            "title": "A Silent Voice",
+            "rating": "9.2/10"
+        },
+        {
+            "title": "Your Lie in April",
+            "rating": "8.9/10"
+        },
+        {
+            "title": "I Want to Eat Your Pancreas",
+            "rating": "9/10"
+        }
+    ]
+
+    return jsonify({
+        "genre": "Emotional 😢",
+        "anime_recommendations": sad_list
+    })
+
+# Top Rated Anime Route
+@app.route('/toprated')
+def top_rated():
+
+    top_anime = [
+        "One Piece ☠️",
+        "Naruto 🍥",
+        "Hunter x Hunter ⚡",
+        "Haikyuu 🏐",
+        "Fullmetal Alchemist 🔥"
+    ]
+
+    return jsonify({
+        "category": "Top Rated Anime ⭐",
+        "anime": top_anime
+    })
+
+# Random Anime Generator
+@app.route('/random')
+def random_anime():
+
+    anime_list = [
+        "Death Note 📓",
+        "Tokyo Revengers 🔥",
+        "Chainsaw Man 🪚",
+        "Blue Lock ⚽",
+        "Bleach ⚔️",
+        "Black Clover 🍀"
+    ]
+
+    return jsonify({
+        "random_anime": random.choice(anime_list)
+    })
+
+# Anime Quotes Route
+@app.route('/quotes')
+def quotes():
+
+    anime_quotes = [
+        "Power comes in response to a need, not a desire.",
+        "Fear is not evil. It tells you your weakness.",
+        "A lesson without pain is meaningless.",
+        "People's lives don't end when they die.",
+        "Whatever you lose, you'll find it again."
+    ]
+
+    return jsonify({
+        "anime_quote": random.choice(anime_quotes)
+    })
+
+# Run Application
+if __name__ == "__main__":
+    app.run(debug=True)
